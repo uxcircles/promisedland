@@ -9,7 +9,7 @@
       onlyNR: (x) => `Of which <strong>£${x}</strong> is the 2% non-resident surcharge`,
       none: 'No surcharges apply',
       ftbOver: 'First-time buyer relief does not apply above £500,000',
-      over: 'over', copied: 'Copied. Paste it into Messenger.', copyFail: 'Opening Messenger. Type your details there.',
+      over: 'over', copied: 'Copied. Paste it into WhatsApp.', copyFail: 'Opening WhatsApp. Type your details there.',
       name: 'Name', city: 'City', budget: 'Budget', where: 'Now in', msg: 'Notes', hello: 'Hello, I found you through your website.',
     },
     zh: {
@@ -19,7 +19,7 @@
       onlyNR: (x) => `其中 <strong>£${x}</strong> 是 2% 非居民附加稅`,
       none: '無須繳付附加稅',
       ftbOver: '樓價超過 £500,000，不適用首次置業寬減',
-      over: '以上', copied: '已複製，請在 Messenger 貼上。', copyFail: '正在開啟 Messenger，請在那裏輸入資料。',
+      over: '以上', copied: '已複製，請在 WhatsApp 貼上。', copyFail: '正在開啟 WhatsApp，請在那裏輸入資料。',
       name: '姓名', city: '城市', budget: '預算', where: '現居', msg: '補充', hello: '你好，我在網站上看到你們。',
     },
   };
@@ -116,9 +116,7 @@
         `${t.where}: ${ask.where.value}`,
         ask.msg.value.trim() ? `${t.msg}: ${ask.msg.value.trim()}` : '',
       ].filter(Boolean).join('\n');
-      const done = document.getElementById('f-done');
-      try { await navigator.clipboard.writeText(lines); done.textContent = t.copied; } catch (x) { done.textContent = t.copyFail; }
-      window.open('https://m.me/plpcluk', '_blank', 'noopener');
+            window.open(`https://wa.me/447491138281?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
     });
   }
 

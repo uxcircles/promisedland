@@ -5,18 +5,18 @@
     land: '#f4efe6',
     building: '#e7ddcc',
     buildingLine: '#d6c8b2',
-    park: '#dfe5d2',
+    park: '#d9e4c4',
     water: '#b9c7cf',
     road: '#ffffff',
     roadCase: '#dcd2c2',
     major: '#ffffff',
     majorCase: '#c7a493',
     rail: '#8e9aa3',
-    label: '#17222a',
+    label: '#1e2a22',
     labelSoft: '#55606a',
     halo: '#f4efe6',
-    route: '#9a3b24',
-    routeCase: '#17222a',
+    route: '#a8501f',
+    routeCase: '#1e2a22',
   };
   const name = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']];
   const width = (a, b, c) => ['interpolate', ['exponential', 1.6], ['zoom'], 13, a, 16, b, 18, c];

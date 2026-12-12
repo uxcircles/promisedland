@@ -10,7 +10,7 @@ import os
 
 BUILD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BUILD)
-V = "3"  # cache-bust: bump on every CSS/JS change
+V = "5"  # cache-bust: bump on every CSS/JS change
 
 LANG = "zh"
 
@@ -26,6 +26,10 @@ LEGAL = "Promised Land Property Consultancy Ltd"
 CO_NO = "11963158"
 FB = "https://www.facebook.com/plpcluk/"
 MSG = "https://m.me/plpcluk"
+WA = "https://wa.me/447491138281"
+PHONE = "07491 138281"
+TEL = "+447491138281"
+ZOOPLA = "https://www.zoopla.co.uk/to-rent/details/69039028/"
 CH = "https://find-and-update.company-information.service.gov.uk/company/11963158"
 GOV_SDLT = "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"
 GOV_NONRES = "https://www.gov.uk/guidance/apply-for-a-repayment-of-the-non-uk-resident-stamp-duty-land-tax-surcharge"
@@ -45,8 +49,8 @@ def biz():
 
 
 def address():
-    return L("46B Jamaica Street, Baltic Triangle, Liverpool L1 0AF",
-             "Liverpool L1 0AF，Baltic Triangle，Jamaica Street 46B")
+    return L("46B Jamaica Street, Baltic Creative, Liverpool L1 0AF",
+             "Liverpool L1 0AF，Jamaica Street 46B，Baltic Creative")
 
 
 # ------------------------------------------------------------------ the signature: HKG → LIV · MAN · LDN
@@ -61,6 +65,17 @@ def route(cls="route", here=None, label=True):
         items.append(f'<li{cur}><span class="stop-dot"></span><span class="stop-code">{code}</span>{nm}</li>')
     aria = L("Route: Hong Kong to Liverpool, Manchester and London", "路線：香港至利物浦、曼徹斯特及倫敦")
     return f'<ol class="{cls}" aria-label="{aria}">' + "".join(items) + "</ol>"
+
+
+LOGO_PATHS = ('<path class="r1" d="M41.9 4.6H57.5L26.3 48.4H10.6Z"/><path class="r2" d="M73.4 4.6H89.1L57.8 48.4H42.2Z"/>'
+              '<path class="r3" d="M90.6 22.8 108.4 48.4H95L84.1 32.5Z"/>'
+              '<path class="plp" d="M21.5 56V108M21.5 58.6H31a12.2 12.2 0 0 1 0 24.4H21.5M54.5 56V105.4H76M86 56V108M86 58.6H95.5a12.2 12.2 0 0 1 0 24.4H86"/>')
+
+
+def logo(cls="logo", label=None):
+    """Simplified PLP logo: the three roof strokes and the letters PLP."""
+    aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    return f'<svg class="{cls}" viewBox="0 0 120 112" {aria}>{LOGO_PATHS}</svg>'
 
 
 def mark(cls="mark"):
@@ -85,7 +100,7 @@ def head(prefix, slug, title, desc):
 {alts}<link rel="alternate" hreflang="x-default" href="{BASE}{page}">
 <link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{prefix}assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#17222a">
+<meta name="theme-color" content="#1e2a22">
 <link rel="preload" href="{prefix}assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
 {zh_pre}<link rel="stylesheet" href="{prefix}assets/site.css?v={V}">
@@ -138,6 +153,8 @@ def lang_links(prefix, slug, cls):
 def ico(name):
     p = {
         "msg": '<path d="M12 3C7 3 3 6.7 3 11.3c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.7 9-8.3S17 3 12 3Z"/><path d="m7.5 13 3-3 2.5 2 3.5-3"/>',
+        "tel": '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/>',
+        "wa": '<path d="M4 20l1.3-4A8 8 0 1 1 8.4 19Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2Z"/>',
         "fb": '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/>',
         "calc": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',
     }[name]
@@ -154,18 +171,20 @@ def header(prefix, pg, slug):
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="{pg}index.html">
-      {mark("brand-mark")}
+      {logo("brand-logo")}
       <span class="brand-words"><span class="brand-zh" lang="zh-Hant-HK">彼倫物業顧問</span><small class="brand-en" lang="en">Promised Land Property UK</small></span>
     </a>
     <nav class="nav" aria-label="{L('Main', '主選單')}">{links}</nav>
     {lang_links(prefix, slug, "langs")}
-    <a class="head-msg" href="{MSG}" target="_blank" rel="noopener">{ico("msg")}{L("Message us", "Messenger 查詢")}</a>
+    <a class="head-msg" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{L("Menu", "選單")}</button>
   </div>
   <div class="menu" id="menu" hidden>
     <nav class="wrap" aria-label="{L('Menu', '選單')}">
       {links}
-      <a href="{MSG}" target="_blank" rel="noopener">{L("Message us on Messenger", "用 Messenger 查詢")}</a>
+      <a href="tel:{TEL}">{L("Call", "致電")} {PHONE}</a>
+      <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="{MSG}" target="_blank" rel="noopener">Messenger</a>
       {lang_links(prefix, slug, "menu-langs")}
     </nav>
   </div>
@@ -181,9 +200,11 @@ def footer(prefix, pg, slug):
     {route("route route-foot", label=False)}
     <div class="foot-grid">
       <div>
+        {logo("foot-logo")}
         <p class="foot-name"><span lang="zh-Hant-HK">{NAME_ZH}</span><br><span lang="en">{NAME_EN}</span></p>
         <p>{L("Liverpool · Manchester · London", "利物浦 · 曼徹斯特 · 倫敦")}</p>
-        <p><a href="{MSG}" target="_blank" rel="noopener">Messenger</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a></p>
+        <p>{address()}</p>
+        <p><a href="tel:{TEL}">{PHONE}</a><br><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{MSG}" target="_blank" rel="noopener">Messenger</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a></p>
       </div>
       <div>
         <p>{L(f'{LEGAL}, registered in England and Wales, <a href="{CH}" target="_blank" rel="noopener">company number {CO_NO}</a>. Registered office: 46B Jamaica Street, Liverpool L1 0AF.',
@@ -201,8 +222,8 @@ def footer(prefix, pg, slug):
   </div>
 </footer>
 <nav class="mbar" aria-label="{L('Quick actions', '快速聯絡')}">
-  <a href="{MSG}" target="_blank" rel="noopener" class="mbar-main">{ico("msg")}Messenger</a>
-  <a href="{FB}" target="_blank" rel="noopener">{ico("fb")}Facebook</a>
+  <a href="{WA}" target="_blank" rel="noopener" class="mbar-main">{ico("wa")}WhatsApp</a>
+  <a href="tel:{TEL}">{ico("tel")}{L("Call", "致電")}</a>
   <a href="{pg}stamp-duty.html#calc">{ico("calc")}{L("Stamp duty", "印花稅")}</a>
 </nav>
 </body>
@@ -252,7 +273,7 @@ def map_block(prefix):
     data = {
         "home": HOME,
         "mark": prefix + "assets/img/pin.svg",
-        "label": "46B Jamaica St",
+        "label": "Baltic Creative 46B",
         "routes": [{"name": L(names[n][0], names[n][1]), "short": names[n][2], "min": r["min"], "start": r["start"], "coords": r["coords"]}
                    for n, r in ROUTES.items()],
     }
@@ -310,21 +331,51 @@ def page_home(prefix, pg):
 
 <figure class="band">
   {img(prefix, "manchester-street", 1600, 1200, L("A red-brick street in Manchester in autumn", "秋天的曼徹斯特紅磚街道"))}
+  <figcaption class="band-quote"><p>{L("“And he hath brought us into this place, and hath given us this land, even a land that floweth with milk and honey.”", "「他……將我們領進這地方，把這流奶與蜜之地賜給我們。」")}</p><cite>{L("Deuteronomy 26:9, the verse behind the name Promised Land", "申命記 26:9，「彼倫」名字的由來")}</cite></figcaption>
 </figure>
 
 <section class="sec" id="help">
   <div class="wrap help">
     <div>
-      <h2 class="sec-title">{L("From the first viewing to the keys", "由第一次睇樓到收鎖匙")}</h2>
-      <ol class="steps">
-        <li><span class="step-no">01</span><div><h3>{L("Search and view", "揀區睇樓")}</h3><p>{L("Areas, schools and transport compared for you, with video viewings if you are still in Hong Kong.", "為你比較地區、校網及交通；人在香港亦可視像睇樓。")}</p></div></li>
-        <li><span class="step-no">02</span><div><h3>{L("Offer and paperwork", "出價及文件")}</h3><p>{L("Offers, solicitors and mortgage brokers, explained in Cantonese.", "出價、律師及按揭經紀，全程以廣東話解釋。")}</p></div></li>
-        <li><span class="step-no">03</span><div><h3>{L("Let or move in", "出租或入住")}</h3><p>{L("Tenants, certificates and upkeep if you are letting it out.", "如作出租，協助處理租客、安全證書及維修。")}</p></div></li>
+      <h2 class="sec-title">{L("From the search to collecting your keys", "由搵樓到收樓，一手包辦")}</h2>
+      <p class="motto">{L("“Hong Kong people helping Hong Kong people”", "「香港人互助」的物業顧問")}</p>
+      <ol class="svc">
+        <li><span class="step-no">01</span>{L("Property search on your behalf", "代辦物業搜尋")}</li>
+        <li><span class="step-no">02</span>{L("In-person viewings and a first check of the house", "現場實地睇樓＋初步屋宇檢查")}</li>
+        <li><span class="step-no">03</span>{L("Legal process and a surveyor’s inspection arranged", "安排購買法律程序＋測量師檢測屋宇")}</li>
+        <li><span class="step-no">04</span>{L("Renovation and repairs arranged", "安排裝修及維修工程")}</li>
+        <li><span class="step-no">05</span>{L("Letting and property management", "代客放租及租務物業管理")}</li>
+        <li><span class="step-no">06</span>{L("Collecting the keys for you after conveyancing", "Conveyance 完成後代客收樓")}</li>
       </ol>
     </div>
     <figure class="help-photo">
       {img(prefix, "keys", 1200, 800, L("A hand holding the keys to a new home", "手持新居鎖匙"))}
     </figure>
+  </div>
+</section>
+
+<section class="sec sec-stone" id="to-let">
+  <div class="wrap">
+    <h2 class="sec-title">{L("To let now: studio flat, Liverpool L8", "現正放租：利物浦 L8 Studio")}</h2>
+    <div class="let">
+      <div class="let-photos">
+        {img(prefix, "flat-living", 613, 610, L("Bright studio room with wooden floor and a large window onto trees", "光猛的主室，木地板，大窗外是綠樹"), "lp-main")}
+        {img(prefix, "flat-divider", 617, 610, L("Wooden screen dividing the sleeping area", "木屏風分隔睡眠區"))}
+        {img(prefix, "flat-kitchen", 405, 417, L("Separate kitchen with hob, oven and washing machine", "獨立廚房，設電爐、焗爐及洗衣機"))}
+        {img(prefix, "flat-bath", 413, 417, L("Bathroom with bath and shower", "浴室設浴缸及花灑"))}
+      </div>
+      <div class="let-info">
+        <p class="let-price"><span>£725</span>{L(" a month, parking included", "／月（連車位）")}</p>
+        <ul class="let-list">
+          <li>{L("Bills not included", "不包 Bills")}</li>
+          <li>{L("Available from 20 January", "1 月 20 日起租")}</li>
+          <li>{L("Separate kitchen; near a park", "獨立廚房，鄰近公園")}</li>
+          <li>{L("Bus stop about 3 minutes’ walk", "巴士站步行約 3 分鐘")}</li>
+        </ul>
+        <p class="btns"><a class="btn btn-ink" href="{WA}" target="_blank" rel="noopener">{ico("wa")}{L("Ask on WhatsApp", "WhatsApp 查詢")}</a> <a class="btn btn-line" href="{ZOOPLA}" target="_blank" rel="noopener">{L("See it on Zoopla", "Zoopla 詳情")} ↗</a></p>
+        <p class="small"><small>{L("Listed on Facebook on 7 December.", "12 月 7 日於 Facebook 刊登。")}</small></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -343,10 +394,10 @@ def page_home(prefix, pg):
 <section class="sec" id="visit">
   <div class="wrap visit">
     <div>
-      <h2 class="sec-title">{L("Jamaica Street, Baltic Triangle", "Baltic Triangle 的 Jamaica Street")}</h2>
+      <h2 class="sec-title">{L("Baltic Creative, Jamaica Street", "Jamaica Street 的 Baltic Creative")}</h2>
       <p class="addr">{address()}</p>
-      <p>{L("Meetings by appointment. Message us on Facebook and tell us which city you are looking in.", "會面須預約。請在 Facebook 留言，告訴我們你想在哪個城市置業。")}</p>
-      <p class="btns"><a class="btn btn-ink" href="{MSG}" target="_blank" rel="noopener">{ico("msg")}{L("Message us", "Messenger 查詢")}</a></p>
+      <p>{L("Meetings by appointment. WhatsApp or message us and tell us which city you are looking in.", "會面須預約。歡迎 WhatsApp 或 Inbox，告訴我們你想在哪個城市置業。")}</p>
+      <p class="btns"><a class="btn btn-ink" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a> <a class="btn btn-line" href="tel:{TEL}">{ico("tel")}{PHONE}</a></p>
       {img(prefix, "stanley-dock", 1200, 800, L("Swing bridge and the Tobacco Warehouse at Stanley Dock, Liverpool", "利物浦 Stanley Dock 的平旋橋及煙草倉庫"), "visit-photo")}
     </div>
     <div>{map_block(prefix)}</div>
@@ -407,6 +458,8 @@ def page_contact(prefix, pg):
 <section class="sec">
   <div class="wrap contact">
     <div class="contact-ways">
+      <a class="way" href="tel:{TEL}"><span>{L("Phone", "電話")}</span><strong>{PHONE}</strong></a>
+      <a class="way" href="{WA}" target="_blank" rel="noopener"><span>WhatsApp</span><strong>+44 7491 138281</strong></a>
       <a class="way" href="{MSG}" target="_blank" rel="noopener"><span>Messenger</span><strong>m.me/plpcluk</strong></a>
       <a class="way" href="{FB}" target="_blank" rel="noopener"><span>Facebook</span><strong>facebook.com/plpcluk</strong></a>
       <p>{L("Meetings at Jamaica Street by appointment. Video calls for buyers still in Hong Kong.", "Jamaica Street 會面須預約；人在香港的買家可安排視像通話。")}</p>
@@ -435,9 +488,8 @@ def page_contact(prefix, pg):
           <textarea id="f-msg" name="msg" rows="4"></textarea>
         </div>
         <p class="f-err" id="f-err" role="alert" hidden>{L("Please add your name.", "請填寫姓名。")}</p>
-        <button class="btn btn-ink" type="submit">{L("Copy and open Messenger", "複製並開啟 Messenger")}</button>
-        <p class="f-note" id="f-done" role="status"></p>
-        <p class="f-note"><small>{L("Your answers are copied so you can paste them into Messenger. Nothing is stored on this website.", "按下後會複製你的資料，方便貼上 Messenger。本網站不會儲存任何資料。")}</small></p>
+        <button class="btn btn-ink" type="submit">{L("Send on WhatsApp", "以 WhatsApp 發送")}</button>
+        <p class="f-note"><small>{L("This opens WhatsApp with your answers filled in. Nothing is stored on this website.", "按下後會開啟 WhatsApp 並填好內容。本網站不會儲存任何資料。")}</small></p>
       </form>
     </div>
   </div>
@@ -446,7 +498,7 @@ def page_contact(prefix, pg):
   <div class="wrap visit">
     <div>
       <h2>{L("Finding Jamaica Street", "如何前往 Jamaica Street")}</h2>
-      <p>{L("Jamaica Street runs through the Baltic Triangle, between the city centre and the docks.", "Jamaica Street 貫穿 Baltic Triangle，位於市中心與碼頭之間。")}</p>
+      <p>{L("Baltic Creative is on Jamaica Street in the Baltic Triangle, between the city centre and the docks. Ask for unit 46B.", "Baltic Creative 位於 Baltic Triangle 的 Jamaica Street，在市中心與碼頭之間。請找 46B 單位。")}</p>
     </div>
     <div>{map_block(prefix)}</div>
   </div>
@@ -463,11 +515,11 @@ def page_privacy(prefix, pg):
 <p>{L(f"{LEGAL} (company {CO_NO}), 46B Jamaica Street, Liverpool L1 0AF, is the controller of personal information you give us.",
       f"{LEGAL}（公司編號 {CO_NO}），地址 Liverpool L1 0AF，Jamaica Street 46B，是你所提供個人資料的控制者。")}</p>
 <h2>{L("What this website collects", "本網站收集甚麼資料")}</h2>
-<p>{L("Nothing. The calculator runs in your browser and the enquiry form only copies your answers for you to paste into Messenger. The site sets no cookies and uses no analytics. The map loads tiles from OpenFreeMap when you scroll to it.",
-      "沒有。計算機只在你的瀏覽器內運作，查詢表格只會複製你的資料，讓你自行貼上 Messenger。本網站不使用 Cookie 或分析工具。地圖在你捲動到該處時才會從 OpenFreeMap 載入。")}</p>
+<p>{L("Nothing. The calculator runs in your browser and the enquiry form only opens WhatsApp with your answers filled in. The site sets no cookies and uses no analytics. The map loads tiles from OpenFreeMap when you scroll to it.",
+      "沒有。計算機只在你的瀏覽器內運作，查詢表格只會開啟 WhatsApp 並填好你的資料。本網站不使用 Cookie 或分析工具。地圖在你捲動到該處時才會從 OpenFreeMap 載入。")}</p>
 <h2>{L("When you contact us", "聯絡我們之後")}</h2>
-<p>{L("Messages sent through Facebook Messenger are also handled by Meta under its own privacy policy. We use what you send to answer you and, if you instruct us, to search for, buy or let property for you, and to carry out anti-money-laundering checks required by law.",
-      "經 Facebook Messenger 傳送的訊息亦會由 Meta 按其私隱政策處理。我們只會用你提供的資料回覆你；如你委託我們，亦會用於物色、購買或出租物業，以及進行法例要求的反洗錢核查。")}</p>
+<p>{L("Messages sent through WhatsApp or Facebook Messenger are also handled by Meta under its own privacy policy. We use what you send to answer you and, if you instruct us, to search for, buy or let property for you, and to carry out anti-money-laundering checks required by law.",
+      "經 WhatsApp 或 Facebook Messenger 傳送的訊息亦會由 Meta 按其私隱政策處理。我們只會用你提供的資料回覆你；如你委託我們，亦會用於物色、購買或出租物業，以及進行法例要求的反洗錢核查。")}</p>
 <h2>{L("Your rights", "你的權利")}</h2>
 <p>{L("You can ask for a copy of your information, ask us to correct it, and in some cases ask us to delete it. You can also complain to the Information Commissioner's Office at ico.org.uk.",
       "你可以要求取得資料副本、要求更正，並在某些情況下要求刪除。你亦可向資訊專員辦公室（ico.org.uk）投訴。")}</p>
@@ -481,8 +533,8 @@ def page_access(prefix, pg):
 <section class="sec"><div class="wrap prose">
 <p>{L("This concept is built to WCAG 2.2 AA: it works with a keyboard and screen readers, text can be enlarged to 200%, colours meet contrast guidelines, and motion is reduced if your device asks for it.",
       "此概念網站按 WCAG 2.2 AA 標準製作：可用鍵盤及屏幕閱讀器操作，文字可放大至 200%，顏色符合對比度要求，並會按你裝置的設定減少動畫。")}</p>
-<p>{L(f'If something does not work for you, <a href="{MSG}" target="_blank" rel="noopener">message us on Messenger</a>.',
-      f'如有任何不便，請<a href="{MSG}" target="_blank" rel="noopener">透過 Messenger 聯絡我們</a>。')}</p>
+<p>{L(f'If something does not work for you, call <a href="tel:{TEL}">{PHONE}</a> or <a href="{WA}" target="_blank" rel="noopener">message us on WhatsApp</a>.',
+      f'如有任何不便，請致電 <a href="tel:{TEL}">{PHONE}</a> 或<a href="{WA}" target="_blank" rel="noopener">透過 WhatsApp 聯絡我們</a>。')}</p>
 </div></section>
 '''
 
@@ -510,7 +562,7 @@ PAGES = [
      lambda: L("Estimate UK stamp duty with the higher rates for a home still owned in Hong Kong and the non-resident surcharge.",
                "估算英國印花稅，包括仍持有香港物業的較高稅率及非居民附加稅。")),
     ("contact.html", page_contact, lambda: L(f"Contact · {NAME_EN}", f"聯絡我們 · {NAME_ZH}"),
-     lambda: L("46B Jamaica Street, Baltic Triangle, Liverpool L1 0AF. Message us on Facebook.", "利物浦 Baltic Triangle，Jamaica Street 46B。請以 Facebook 聯絡。")),
+     lambda: L("46B Jamaica Street, Baltic Creative, Liverpool L1 0AF. Call or WhatsApp 07491 138281.", "利物浦 Jamaica Street 46B，Baltic Creative。電話及 WhatsApp：07491 138281。")),
     ("privacy.html", page_privacy, lambda: L(f"Privacy notice · {NAME_EN}", f"私隱聲明 · {NAME_ZH}"), lambda: L("Privacy notice.", "私隱聲明。")),
     ("accessibility.html", page_access, lambda: L(f"Accessibility · {NAME_EN}", f"無障礙聲明 · {NAME_ZH}"), lambda: L("Accessibility statement.", "無障礙聲明。")),
 ]
